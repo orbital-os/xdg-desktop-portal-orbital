@@ -23,7 +23,7 @@
 #include <unistd.h>
 #include <wayland-client-protocol.h>
 
-using namespace dot;
+using namespace orbital;
 
 struct ScreenCastStream::Buffer {
     ~Buffer()

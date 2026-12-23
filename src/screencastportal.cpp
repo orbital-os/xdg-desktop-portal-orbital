@@ -16,7 +16,7 @@
 #include <cmath>
 #include <vector>
 
-using namespace dot;
+using namespace orbital;
 using base::dbus::MethodCall;
 using base::dbus::ObjectPath;
 using base::dbus::Variant;

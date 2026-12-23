@@ -15,7 +15,7 @@
 #include <tuple>
 #include <vector>
 
-using namespace dot;
+using namespace orbital;
 using base::dbus::MethodCall;
 using base::dbus::Variant;
 using base::dbus::VariantMap;

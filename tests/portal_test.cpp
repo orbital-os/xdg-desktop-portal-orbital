@@ -30,7 +30,7 @@
 #include <unistd.h>
 #include <vector>
 
-using namespace dot;
+using namespace orbital;
 using base::dbus::Connection;
 using base::dbus::MethodCall;
 using base::dbus::ObjectPath;

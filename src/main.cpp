@@ -15,7 +15,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-using namespace dot;
+using namespace orbital;
 
 static int g_signalFds[2] = {-1, -1};
 

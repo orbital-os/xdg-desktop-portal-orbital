@@ -4,7 +4,7 @@
 
 #include "base/strings.h"
 
-using namespace dot;
+using namespace orbital;
 using base::dbus::MethodCall;
 using base::dbus::Reply;
 

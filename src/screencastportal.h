@@ -16,16 +16,16 @@ struct CaptureOutput;
 struct CaptureToplevel;
 
 // The permission dialog consumes arrays of dictionaries (aa{sv}), not av.
-dot::base::dbus::VariantMap screenCastSourceOptions(
+orbital::base::dbus::VariantMap screenCastSourceOptions(
         uint32_t types, const std::vector<CaptureOutput> &outputs,
         const std::vector<CaptureToplevel> &toplevels);
-uint32_t screenCastCursorMode(const dot::base::dbus::VariantMap &options);
+uint32_t screenCastCursorMode(const orbital::base::dbus::VariantMap &options);
 bool screenCastPaintsCursor(uint32_t cursorMode);
 
 class ScreenCastPortal
 {
 public:
-    explicit ScreenCastPortal(dot::base::dbus::Connection *bus);
+    explicit ScreenCastPortal(orbital::base::dbus::Connection *bus);
     ~ScreenCastPortal();
 
     bool publish();
@@ -40,15 +40,15 @@ private:
     friend class ScreenCastSession;
     friend class StartRequest;
 
-    void createSession(dot::base::dbus::MethodCall &call);
-    void selectSources(dot::base::dbus::MethodCall &call);
-    void start(dot::base::dbus::MethodCall &call);
+    void createSession(orbital::base::dbus::MethodCall &call);
+    void selectSources(orbital::base::dbus::MethodCall &call);
+    void start(orbital::base::dbus::MethodCall &call);
     ScreenCastSession *session(const std::string &path, const std::string &sender) const;
     // Destroys the session on the next loop turn.
     void deleteLater(ScreenCastSession *session);
 
-    dot::base::dbus::Connection *m_bus;
-    dot::base::dbus::Object m_object;
+    orbital::base::dbus::Connection *m_bus;
+    orbital::base::dbus::Object m_object;
     std::unique_ptr<WaylandCapture> m_wayland;
     std::unique_ptr<PipeWireCore> m_pipewire;
     // After the connections they use, so they go first.

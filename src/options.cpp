@@ -8,7 +8,7 @@
 #include <cmath>
 #include <optional>
 
-using namespace dot;
+using namespace orbital;
 using base::dbus::Variant;
 using base::dbus::VariantMap;
 

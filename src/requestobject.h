@@ -15,13 +15,13 @@
 // not a request handle or is taken. `close` may reply itself; otherwise Close
 // gets an empty reply after it. Destroying the object, from `close` too,
 // unexports it.
-std::unique_ptr<dot::base::dbus::Object>
-exportRequest(dot::base::dbus::Connection *bus, const std::string &path,
-              std::function<void(dot::base::dbus::MethodCall &)> close);
+std::unique_ptr<orbital::base::dbus::Object>
+exportRequest(orbital::base::dbus::Connection *bus, const std::string &path,
+              std::function<void(orbital::base::dbus::MethodCall &)> close);
 
 // Runs `gone` when the service has no owner, at once when it has none already.
 // It can run more than once, so it must ignore a repeat.
-dot::base::dbus::NameWatch watchRequester(dot::base::dbus::Connection *bus, const std::string &service,
+orbital::base::dbus::NameWatch watchRequester(orbital::base::dbus::Connection *bus, const std::string &service,
                                                std::function<void()> gone);
 
 // Runs `task` on the next loop turn while `alive` is still set.
