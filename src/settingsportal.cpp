@@ -16,9 +16,9 @@ using base::dbus::MethodCall;
 using base::dbus::Variant;
 using base::dbus::VariantMap;
 
-static const std::string AppearanceService = "org.dot.Services";
-static const std::string AppearancePath = "/org/dot/Services/Appearance";
-static const std::string AppearanceInterface = "org.dot.Services.Appearance";
+static const std::string AppearanceService = "org.orbital.Services";
+static const std::string AppearancePath = "/org/orbital/Services/Appearance";
+static const std::string AppearanceInterface = "org.orbital.Services.Appearance";
 static const std::string AppearanceNamespace = "org.freedesktop.appearance";
 static const std::string ColorSchemeKey = "color-scheme";
 

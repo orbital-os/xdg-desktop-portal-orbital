@@ -61,8 +61,8 @@ static const CaptureOutput *findOutput(const std::vector<CaptureOutput> &outputs
 
 static base::dbus::Message permissionsCall(base::dbus::Connection *bus, const std::string &method)
 {
-    return bus->newMethodCall("org.dot.Services", "/org/dot/Services/Permissions",
-                              "org.dot.Services.Permissions", method);
+    return bus->newMethodCall("org.orbital.Services", "/org/orbital/Services/Permissions",
+                              "org.orbital.Services.Permissions", method);
 }
 
 VariantMap screenCastSourceOptions(uint32_t types, const std::vector<CaptureOutput> &outputs,

@@ -21,8 +21,8 @@ using base::dbus::Variant;
 using base::dbus::VariantMap;
 using base::json::Value;
 
-static const std::string chooserService = "org.dot.FileChooser";
-static const std::string chooserPath = "/org/dot/FileChooser";
+static const std::string chooserService = "org.orbital.FileChooser";
+static const std::string chooserPath = "/org/orbital/FileChooser";
 
 static Value filterJson(const FileFilter &filter)
 {

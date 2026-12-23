@@ -128,12 +128,12 @@ struct Client
     }
 };
 
-// org.dot.Services' appearance object.
+// org.orbital.Services' appearance object.
 struct AppearanceService
 {
     std::unique_ptr<Connection> connection = openConnection();
-    base::dbus::Object object {connection.get(), "/org/dot/Services/Appearance",
-                               "org.dot.Services.Appearance"};
+    base::dbus::Object object {connection.get(), "/org/orbital/Services/Appearance",
+                               "org.orbital.Services.Appearance"};
     bool dark = false;
 
     AppearanceService()
@@ -146,10 +146,10 @@ struct AppearanceService
     void own(bool value)
     {
         dark = value;
-        EXPECT_TRUE(connection->requestName("org.dot.Services"));
+        EXPECT_TRUE(connection->requestName("org.orbital.Services"));
     }
 
-    void release() { connection->releaseName("org.dot.Services"); }
+    void release() { connection->releaseName("org.orbital.Services"); }
 
     void change(bool value)
     {
@@ -158,11 +158,11 @@ struct AppearanceService
     }
 };
 
-// File Manager's org.dot.FileChooser; Open waits without a reply.
+// File Manager's org.orbital.FileChooser; Open waits without a reply.
 struct ChooserService
 {
     std::unique_ptr<Connection> connection = openConnection();
-    base::dbus::Object object {connection.get(), "/org/dot/FileChooser", "org.dot.FileChooser"};
+    base::dbus::Object object {connection.get(), "/org/orbital/FileChooser", "org.orbital.FileChooser"};
     std::optional<std::string> reply;
     std::vector<std::pair<std::string, std::vector<std::string>>> calls;
     std::vector<MethodCall> pending;
@@ -187,7 +187,7 @@ struct ChooserService
             call.reply();
         });
         object.publish();
-        EXPECT_TRUE(connection->requestName("org.dot.FileChooser"));
+        EXPECT_TRUE(connection->requestName("org.orbital.FileChooser"));
     }
 
     base::json::Value request() const
