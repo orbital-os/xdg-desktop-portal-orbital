@@ -248,7 +248,7 @@ protected:
     }
 
     // The portal service as main() runs it, on a connection of its own;
-    // `saved` writes dot-services' settings file first.
+    // `saved` writes orbital-services' settings file first.
     void startPortal(std::optional<bool> saved = std::nullopt)
     {
         const std::string config = directory.path() + "/services.conf";
@@ -280,7 +280,7 @@ protected:
     std::string startFrontend(const std::string &preferred)
     {
         const std::string configDirectory = directory.path() + "/xdg-desktop-portal";
-        EXPECT_TRUE(base::file::writeAtomically(configDirectory + "/dot-portals.conf",
+        EXPECT_TRUE(base::file::writeAtomically(configDirectory + "/orbital-portals.conf",
                                                 "[preferred]\ndefault=none;\n" + preferred));
         std::vector<std::string> environment;
         for (char **variable = environ; *variable; ++variable) {
@@ -290,7 +290,7 @@ protected:
                 environment.push_back(entry);
         }
         environment.push_back("XDG_CONFIG_HOME=" + directory.path());
-        environment.push_back("XDG_CURRENT_DESKTOP=Dot");
+        environment.push_back("XDG_CURRENT_DESKTOP=Orbital");
         environment.push_back(std::string("XDG_DESKTOP_PORTAL_DIR=") + PORTAL_DATA_DIR);
         frontend = std::make_unique<base::Process>(g_loop);
         frontend->setEnvironment(environment);
@@ -340,7 +340,7 @@ protected:
                            std::string("org.example.Editor"), std::string(), std::string("Choose a file"), options);
     }
 
-    base::file::TemporaryDirectory directory {"/tmp", "dot-portal-test"};
+    base::file::TemporaryDirectory directory {"/tmp", "orbital-portal-test"};
     Client client;
     std::unique_ptr<Connection> portalBus;
     std::unique_ptr<SettingsPortal> settings;

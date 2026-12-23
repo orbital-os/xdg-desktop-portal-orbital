@@ -8,7 +8,7 @@
 class SettingsPortal
 {
 public:
-    // `servicesConfig` is dot-services' settings file, read once for
+    // `servicesConfig` is orbital-services' settings file, read once for
     // the dark mode until the live value arrives.
     SettingsPortal(orbital::base::dbus::Connection *bus, const std::string &servicesConfig);
 

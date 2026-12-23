@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.18)
-project(xdg-desktop-portal-dot VERSION 1.0 LANGUAGES C CXX)
+project(xdg-desktop-portal-orbital VERSION 1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -65,25 +65,25 @@ target_include_directories(portal-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(portal-core PUBLIC Orbital::ToolkitBase PkgConfig::Systemd
     PRIVATE PkgConfig::PipeWire PkgConfig::WaylandClient PkgConfig::Gbm PkgConfig::Libdrm)
 
-add_executable(xdg-desktop-portal-dot src/main.cpp)
-target_link_libraries(xdg-desktop-portal-dot PRIVATE portal-core)
-target_compile_definitions(xdg-desktop-portal-dot PRIVATE
+add_executable(xdg-desktop-portal-orbital src/main.cpp)
+target_link_libraries(xdg-desktop-portal-orbital PRIVATE portal-core)
+target_compile_definitions(xdg-desktop-portal-orbital PRIVATE
     PROJECT_VERSION="${PROJECT_VERSION}"
 )
 
 configure_file(data/org.freedesktop.impl.portal.desktop.dot.service.in
     org.freedesktop.impl.portal.desktop.dot.service @ONLY)
-configure_file(data/xdg-desktop-portal-dot.service.in
-    xdg-desktop-portal-dot.service @ONLY)
+configure_file(data/xdg-desktop-portal-orbital.service.in
+    xdg-desktop-portal-orbital.service @ONLY)
 
-install(TARGETS xdg-desktop-portal-dot RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
+install(TARGETS xdg-desktop-portal-orbital RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
 install(FILES data/dot.portal DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal/portals)
-install(FILES data/dot-portals.conf DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal)
+install(FILES data/orbital-portals.conf DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.freedesktop.impl.portal.desktop.dot.service
     DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 set(SYSTEMD_USER_UNIT_DIR "lib/systemd/user" CACHE STRING
     "Installation directory for systemd user units")
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/xdg-desktop-portal-dot.service
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/xdg-desktop-portal-orbital.service
     DESTINATION ${SYSTEMD_USER_UNIT_DIR})
 
 include(CTest)

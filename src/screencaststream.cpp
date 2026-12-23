@@ -344,10 +344,10 @@ bool ScreenCastStream::connectStream()
 {
     openGbm();
     auto *properties = pw_properties_new(PW_KEY_MEDIA_CLASS, "Video/Source", PW_KEY_MEDIA_ROLE,
-                                         "Screen", PW_KEY_NODE_NAME, "dot-screencast",
+                                         "Screen", PW_KEY_NODE_NAME, "orbital-screencast",
                                          PW_KEY_NODE_DESCRIPTION, m_target.name.c_str(),
                                          nullptr);
-    m_stream = pw_stream_new(m_pipewire->core(), "dot-screencast", properties);
+    m_stream = pw_stream_new(m_pipewire->core(), "orbital-screencast", properties);
     if (!m_stream)
         return false;
     m_listener = new spa_hook {};
@@ -589,7 +589,7 @@ void ScreenCastStream::addBuffer(pw_buffer *buffer)
             return;
         }
     } else if (!m_dmabuf && (data[0].type & (1 << SPA_DATA_MemFd))) {
-        entry->fd = memfd_create("dot-screencast", MFD_CLOEXEC | MFD_ALLOW_SEALING);
+        entry->fd = memfd_create("orbital-screencast", MFD_CLOEXEC | MFD_ALLOW_SEALING);
         if (entry->fd < 0 || ftruncate(entry->fd, size) != 0) {
             finish();
             return;
