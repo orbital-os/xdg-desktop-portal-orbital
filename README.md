@@ -6,7 +6,7 @@ and ScreenCast.
 ## Dependencies
 
 It is built on the base library of
-[orbital-toolkit](https://github.com/dot-linux/dot-toolkit); install it
+[orbital-toolkit](https://github.com/dot-linux/orbital-toolkit); install it
 first.
 
 ```sh
